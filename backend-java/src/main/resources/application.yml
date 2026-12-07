@@ -1,0 +1,24 @@
+server:
+  port: ${PORT:3000}
+
+spring:
+  application:
+    name: hookprism-backend
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  sql:
+    init:
+      mode: never
+
+hookprism:
+  socketio:
+    enabled: ${SOCKETIO_ENABLED:true}
+    host: 0.0.0.0
+    port: ${SOCKET_PORT:9092}
+  replay:
+    rate-limit-max: 40
+    rate-limit-window-ms: 60000
+    timeout-ms: 10000
+    max-body-bytes: 1048576
